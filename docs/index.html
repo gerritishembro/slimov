@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlimOV — gratis OV-reisplanner voor heel Nederland</title>
+<meta name="description" content="SlimOV is een gratis Android-reisplanner voor heel Nederland: trein, bus, tram, metro en veer, met live vertrektijden en stap voor stap. Zonder account.">
+<meta name="theme-color" content="#15110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%2317120f'/%3E%3Cpath d='M39 45C39 32 69 32 69 45C69 57 39 51 39 63C39 76 69 76 69 63' fill='none' stroke='%23ff7b2e' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='37' cy='45' r='6' fill='%23fff5e9'/%3E%3Ccircle cx='71' cy='63' r='6' fill='%23fff5e9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15110f;--cream:#fff5e9;--soft:#d8cabc;--muted:#a79787;--orange:#ff7b2e;--orange2:#ff9b58;--mint:#8fe2b5;--line:rgba(255,255,255,.13);--glass:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 600px at 92% -4%,rgba(255,123,46,.25),transparent 62%),radial-gradient(800px 600px at 0 55%,rgba(179,106,60,.11),transparent 65%),linear-gradient(155deg,#1c1512,#120e0c 46%,#1a1310)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 14px rgba(255,123,46,.8)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,6.2vw,80px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(30px,3.7vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+h3{font-size:17px;line-height:1.3;font-weight:700}
+.orange{color:var(--orange)}
+.nav{position:sticky;top:0;z-index:9;background:rgba(18,14,12,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.04em}.brand em{font-style:normal;color:var(--orange)}
+.nlinks{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--soft)}.nlinks a:hover{color:var(--cream)}
+.ncta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border-radius:50px;transition:transform .2s ease,background .2s ease}
+.ncta{background:var(--orange);color:#1b120c;font-size:14px;padding:10px 17px;box-shadow:0 10px 30px -8px rgba(255,123,46,.6)}
+.ncta:hover{background:var(--orange2);transform:translateY(-1px)}
+section{padding:76px 0}
+.hero{padding:64px 0 54px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.lead{font-size:18px;color:var(--soft);line-height:1.65;max-width:540px}
+.btn{height:54px;padding:0 24px;font-size:15px;letter-spacing:-.01em}
+.btn-p{background:linear-gradient(135deg,var(--orange2),var(--orange));color:#1b120c;box-shadow:0 18px 40px -14px rgba(255,123,46,.7)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-g{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--cream)}.btn-g:hover{background:rgba(255,255,255,.12)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);font-weight:600}
+.trust{font-size:13px;color:var(--muted)}.trust b{color:var(--soft)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -30px rgba(0,0,0,.65);backdrop-filter:blur(16px)}
+.phone{width:310px;max-width:100%;margin:0 auto;padding:10px;border-radius:42px;background:linear-gradient(160deg,#40332b,#15100d 40%,#0a0807);box-shadow:0 44px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);transform:rotate(1.4deg)}
+.screen{border-radius:33px;background:radial-gradient(300px 200px at 100% 0%,rgba(255,123,46,.22),transparent 65%),linear-gradient(165deg,#1d1612,#100c0a 55%,#18120f);padding:16px 14px;overflow:hidden}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ptop small{font-size:10px;color:var(--muted);font-weight:600}
+.ptitle{font-size:23px;font-weight:800;line-height:1.05;letter-spacing:-.04em;margin:8px 0 12px}
+.kicker{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;color:var(--soft)}
+.kicker::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.card{margin-top:10px;padding:13px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+.jrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.times{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}.times span{color:var(--muted);font-weight:500;font-size:14px;padding:0 3px}
+.pill{font-size:8.5px;font-weight:700;padding:4px 8px;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--soft);white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:9px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);font-size:10px;font-weight:800}
+.badge b{color:var(--orange)}
+.jfoot{margin-top:9px;font-size:9px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.dep{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.07);font-size:10.5px}
+.dep:first-of-type{border-top:0}
+.dep b{width:36px;font-weight:800;font-size:12px}.dep i{font-style:normal;font-weight:800;font-size:9px;padding:3px 6px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.dep span{flex:1;color:var(--soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dep em{font-style:normal;font-size:8.5px;font-weight:700;color:var(--mint)}
+.shead{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;max-width:700px}
+.shead p{color:var(--soft);font-size:16.5px;line-height:1.65}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat{padding:22px;display:flex;flex-direction:column;gap:9px}.feat p{font-size:14.5px;color:var(--soft);line-height:1.62}
+.ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,123,46,.14);border:1px solid rgba(255,123,46,.24);color:var(--orange);font-weight:800;font-size:17px}
+.panel{padding:24px}.panel h3{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:18px}
+.panel h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.panel.no h3::before{background:var(--muted)}
+ul.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+ul.list li{position:relative;padding-left:21px;color:var(--soft);font-size:14.5px}
+ul.list li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;border:2px solid var(--orange)}
+.panel.no ul.list li::before{border-color:var(--muted);border-radius:2px;transform:rotate(45deg);width:6px;height:6px;top:9px;left:3px}
+.callout{margin-top:14px;padding:18px 22px;border-left:3px solid var(--orange);display:flex;gap:14px;align-items:flex-start}
+.callout .tag{flex:none;font-size:11px;font-weight:800;color:var(--orange);background:rgba(255,123,46,.13);border:1px solid rgba(255,123,46,.25);padding:4px 8px;border-radius:8px}
+.callout b{display:block;font-size:15px;margin-bottom:3px}.callout p{font-size:14px;color:var(--soft);line-height:1.65}
+.test{padding:24px;display:flex;flex-direction:column;gap:11px}
+.lbl{font-size:11.5px;font-weight:700;color:var(--orange);letter-spacing:.02em}
+.big{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.sub{font-size:13px;color:var(--muted);font-weight:600}
+.test p{font-size:14px;color:var(--soft);line-height:1.65}
+.route{display:flex;flex-direction:column;gap:7px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08)}
+.rrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.rrow b{width:38px;flex:none;color:var(--cream);font-variant-numeric:tabular-nums}
+.rrow i{font-style:normal;padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);font-size:11.5px;font-weight:800;color:var(--cream);flex:none}
+.rrow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.deps{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.08);padding-top:4px}
+.drow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.drow:last-child{border-bottom:0}.drow b{width:40px;font-variant-numeric:tabular-nums}.drow i{font-style:normal;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1);min-width:34px;text-align:center}
+.drow span{flex:1;color:var(--soft)}.drow em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.step{padding:22px;display:flex;flex-direction:column;gap:8px}.step b{font-size:13px;color:var(--orange)}.step p{font-size:14px;color:var(--soft);line-height:1.62}
+.dlbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
+.dlbox b{display:block;font-size:19px;letter-spacing:-.02em}.dlbox span{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:42px 0 48px;background:rgba(10,8,7,.45)}
+.foot{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:32px}
+.foot p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:9px;max-width:440px}
+.foot h4{font-size:12px;font-weight:700;color:var(--soft);margin:0 0 10px}
+.foot a{display:block;font-size:13.5px;color:var(--soft);margin-bottom:8px}.foot a:hover{color:var(--orange)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.grid3,.grid2,.steps{grid-template-columns:1fr 1fr}.nlinks{display:none}.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){section{padding:56px 0}.grid3,.grid2,.steps,.foot{grid-template-columns:1fr}.hero{padding:44px 0 36px}.cta,.dlbox .btn{width:100%}.btn{width:100%}.phone{width:290px}.foot p{max-width:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SlimOV start">Slim<em>OV</em></a>
+    <nav class="nlinks" aria-label="Hoofdnavigatie"><a href="#functies">Functies</a><a href="#dekking">Dekking</a><a href="#getest">Getest</a><a href="#installeren">Installeren</a></nav>
+    <a class="ncta" href="https://gofile.io/d/7cxqSi5U" target="_blank" rel="noopener">Download APK</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Gratis · persoonlijk · open data</span>
+        <h1>Heel Nederland,<br><span class="orange">één tik</span> verder.</h1>
+        <p class="lead">SlimOV plant je reis met trein, bus, tram, metro en veer. Van Broeksterwâld tot Amsterdam. Zonder account, zonder betaalde sleutel en zonder 9292-data.</p>
+        <div class="cta">
+          <a class="btn btn-p" href="https://gofile.io/d/7cxqSi5U" target="_blank" rel="noopener">↓ Download SlimOV.apk</a>
+          <a class="btn btn-g" href="#werking">Bekijk hoe het werkt</a>
+        </div>
+        <div class="meta"><span>Android 8.0 of nieuwer</span><span>APK 6,8 MB</span><span>Versie 1.0.0</span><span>Nederlands &amp; English</span></div>
+        <div class="trust"><b>Geen account.</b> Geen reclame. Geen ticketverkoop.</div>
+      </div>
+
+      <div aria-hidden="true">
+        <div class="phone"><div class="screen">
+          <div class="ptop"><span class="brand" style="font-size:17px">Slim<em>OV</em></span><small>15:45 · 5G</small></div>
+          <div class="kicker">Heel Nederland · open data</div>
+          <div class="ptitle">Waar ga je<br>naartoe?</div>
+          <div class="card">
+            <div style="font-size:8.5px;color:var(--muted);font-weight:600">VAN</div>
+            <div style="font-size:12px;font-weight:700">Broeksterwâld, Haadwei</div>
+            <div style="height:7px"></div>
+            <div style="font-size:8.5px;color:var(--muted);font-weight:600">NAAR</div>
+            <div style="font-size:12px;font-weight:700">Leeuwarden</div>
+            <div style="margin-top:10px;height:34px;border-radius:13px;background:linear-gradient(135deg,var(--orange2),var(--orange));color:#1b120c;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">Plan je reis</div>
+          </div>
+          <div class="card">
+            <div class="jrow"><div class="times">16:09<span>→</span>16:53</div><span class="pill">44 min</span></div>
+            <div class="pills"><span class="pill">1× overstappen</span><span class="pill">Lopen 17 min</span><span class="pill">Op tijd</span></div>
+            <div class="pills"><span class="badge"><b>BUS</b> 55</span><span class="badge"><b>TREIN</b> RE1</span></div>
+            <div class="jfoot"><span>Broeksterwâld, Haadwei → Leeuwarden</span><span>1×</span></div>
+          </div>
+          <div class="card">
+            <div class="jrow" style="margin-bottom:6px"><span style="font-size:10.5px;font-weight:700">Live · Leeuwarden, Busstation</span><small style="font-size:8.5px;color:var(--muted)">15:35</small></div>
+            <div class="dep"><b>15:38</b><i>72</i><span>Sint-Annaparochie</span><em>● Timetable</em></div>
+            <div class="dep"><b>15:51</b><i>97</i><span>Franeker</span><em>● Timetable</em></div>
+            <div class="dep"><b>15:52</b><i>3</i><span>Camminghaburen</span><em>● Timetable</em></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="functies">
+    <div class="wrap">
+      <div class="shead reveal"><span class="eyebrow">Wat SlimOV doet</span><h2>Een reisplanner die<br>niet in je weg zit.</h2><p>Gebouwd voor één ding: snel zien hoe je van A naar B komt. Met de tijden, lijnen en overstappen die er echt toe doen.</p></div>
+      <div class="grid3">
+        <article class="glass feat reveal"><div class="ico">⌖</div><h3>Adres, halte of huidige locatie</h3><p>Typ een adres, plaats of haltenaam. Of tik op “Huidige locatie” en SlimOV gebruikt waar je nu bent.</p></article>
+        <article class="glass feat reveal"><div class="ico">⇄</div><h3>Trein, bus, tram, metro en veer</h3><p>Eén reis kan combinaties bevatten van verschillende vervoerders. Je ziet per stuk welk vervoermiddel en welke lijn je neemt.</p></article>
+        <article class="glass feat reveal"><div class="ico">◷</div><h3>Live vertrektijden per halte</h3><p>Kies een halte en zie welke ritten als volgende vertrekken. Als de vervoerder actuele data levert, zie je de verwachte tijd en de vertraging.</p></article>
+        <article class="glass feat reveal"><div class="ico">☰</div><h3>Stap voor stap</h3><p>Tik op een reis en je krijgt elk loopstuk en elk OV-stuk. Met vertrek- en aankomsttijd, spoor of perron, tussenstops en overstapruimte.</p></article>
+        <article class="glass feat reveal"><div class="ico">◎</div><h3>Heel Nederland</h3><p>Van Friesland tot Zeeland en van Groningen tot Limburg. Niet vastgezet op één stad of één vervoerder.</p></article>
+        <article class="glass feat reveal"><div class="ico">Aa</div><h3>Jouw tempo, jouw taal</h3><p>Nederlands en Engels. Dark warm uiterlijk met Liquid Glass-kaarten en één oranje accent. Zet animaties uit in Instellingen voor rust of snelheid.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="werking">
+    <div class="wrap">
+      <div class="shead reveal"><span class="eyebrow">Zo werkt de reisplanning</span><h2>Van zoekvraag naar<br>stappenplan.</h2><p>De app doet geen eigen dienstregeling na. Hij vraagt een open reisplanner om de beste verbindingen en toont die overzichtelijk.</p></div>
+      <div class="steps">
+        <article class="glass step reveal"><b>01</b><h3>Jij kiest vertrek en bestemming</h3><p>Een adres, een halte, een plaats of je huidige locatie. SlimOV zoekt namen en coördinaten via de open geocoder van Transitous.</p></article>
+        <article class="glass step reveal"><b>02</b><h3>Transitous plant de reis</h3><p>De app stuurt je vertrek, bestemming en tijd naar de gratis MOTIS-api van Transitous. Die combineert open dienstregelingen en realtime-meldingen van vervoerders.</p></article>
+        <article class="glass step reveal"><b>03</b><h3>Jij ziet de reis in één oogopslag</h3><p>Vertrek- en aankomsttijd, reisduur, aantal overstappen, loopstukken, lijnen en vertraging. Meerdere opties onder elkaar, zodat je kunt kiezen. Tik open voor elke stap, spoor of perron en tussenstops.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dekking">
+    <div class="wrap">
+      <div class="shead reveal"><span class="eyebrow">Dekking &amp; bronnen</span><h2>Eerlijk over wat<br>er wel en niet in zit.</h2><p>SlimOV gebruikt één open, gratis databron voor reizen, plaatsen en live vertrektijden: Transitous. Geen betaalde sleutel, geen account, geen scraping.</p></div>
+      <div class="grid2">
+        <article class="glass panel reveal"><h3>Dit zit erin</h3><ul class="list">
+          <li>Reizen door heel Nederland met trein, bus, tram, metro en veer.</li>
+          <li>Loopstukken, overstappen, reisduur en vertrek- en aankomsttijden.</li>
+          <li>Adressen, plaatsen en haltes zoeken; huidige locatie gebruiken.</li>
+          <li>Live vertrektijden per halte, met verwachte tijd en vertraging als de vervoerder die levert.</li>
+          <li>Realtime vertraging op reizen wanneer de bron die heeft.</li>
+        </ul></article>
+        <article class="glass panel no reveal"><h3>Dit zit er niet in</h3><ul class="list">
+          <li>Geen prijzen, tickets of reserveringen.</li>
+          <li>Geen 9292-data en geen betaalde of gescrapte diensten.</li>
+          <li>Geen garantie dat elke veerdienst, buurtbus of internationale trein voorkomt.</li>
+          <li>Geen garantie op beschikbaarheid: de planner werkt best effort.</li>
+          <li>Niet bedoeld voor commercieel gebruik.</li>
+        </ul></article>
+      </div>
+      <div class="glass callout reveal"><span class="tag">Getest</span><div><b>OVapi is bekeken, maar niet gebruikt.</b><p>De gratis OVapi-haltelijst was onvolledig (onder meer geen halte in Broeksterwâld) en Amsterdam Centraal gaf op het testmoment geen vertrekken. Daarom komen ook de live vertrektijden uit Transitous, dat dezelfde open OV-data en realtime-bronnen ontsluit. De Worker in de broncode blijft als alternatieve API-proxy staan.</p></div></div>
+    </div>
+  </section>
+
+  <section id="getest">
+    <div class="wrap">
+      <div class="shead reveal"><span class="eyebrow">Echt getest</span><h2>Niet alleen mooi<br>op een screenshot.</h2><p>De APK is gebouwd en ondertekend. Dezelfde API-client die in de app zit, is tegen de live dienst getest met echte Friese en Nederlandse routes en haltes.</p></div>
+      <div class="grid2">
+        <article class="glass test reveal">
+          <span class="lbl">Route 1 · Broeksterwâld → Leeuwarden</span>
+          <div class="big">16:09 → 17:23</div><div class="sub">1 u 14 min · 1× overstappen · 21 min lopen (1042 m)</div>
+          <div class="route">
+            <div class="rrow"><b>16:12</b><i>Bus 55</i><span>Broeksterwâld, Haadwei → Feanwâlden, Station</span></div>
+            <div class="rrow"><b>16:48</b><i>Trein RS1</i><span>Feanwâlden → Leeuwarden</span></div>
+          </div>
+          <p>Vijf reisopties ontvangen. Een andere optie was bus 55 + bus 355 via Dokkum, 16:45 → 17:42 (57 min). In de app in de Android-emulator (15:45) stonden bovenaan 15:45 → 16:42 (bus 55 + bus 355) en 16:09 → 16:53 (bus 55 + trein RE1, 44 min, 17 min lopen).</p>
+        </article>
+        <article class="glass test reveal">
+          <span class="lbl">Route 2 · Broeksterwâld → Amsterdam</span>
+          <div class="big">16:09 → 19:38</div><div class="sub">3 u 29 min · 3× overstappen · bus, trein en metro</div>
+          <div class="route">
+            <div class="rrow"><b>16:12</b><i>Bus 55</i><span>Broeksterwâld, Haadwei → Feanwâlden, Station</span></div>
+            <div class="rrow"><b>16:30</b><i>Trein RE1</i><span>Feanwâlden → Leeuwarden</span></div>
+            <div class="rrow"><b>17:16</b><i>Trein IC8</i><span>Leeuwarden → Amsterdam Zuid</span></div>
+            <div class="rrow"><b>19:23</b><i>Metro 52</i><span>Station Zuid → Rokin</span></div>
+          </div>
+          <p>Vijf reisopties ontvangen. De reis ging over meerdere vervoerders: Qbuzz, Arriva, NS en GVB. In de emulator werkte ook “Huidige locatie” → Amsterdam: 16:05 → 18:35, IC8 + metro 52, 20 min lopen.</p>
+        </article>
+        <article class="glass test reveal">
+          <span class="lbl">Halte · Leeuwarden, Busstation</span>
+          <div class="big">Live vertrektijden</div><div class="sub">Bijgewerkt 15:09 · Qbuzz · perrons C, N, I en A</div>
+          <div class="deps">
+            <div class="drow"><b>15:16</b><i>21</i><span>Drachten</span><em>Perron C · dienstregeling</em></div>
+            <div class="drow"><b>15:16</b><i>350</i><span>Alkmaar</span><em>Perron N · dienstregeling</em></div>
+            <div class="drow"><b>15:20</b><i>70</i><span>Minnertsga</span><em>Perron I · dienstregeling</em></div>
+            <div class="drow"><b>15:20</b><i>7711</i><span>Lekkum</span><em>Perron A · dienstregeling</em></div>
+          </div>
+          <p>Ook de halte Broeksterwâld, Haadwei gaf vertrekken: 15:12 bus 55 naar Quatrebras West (met realtime-vlag), daarna 15:46 bus 55 naar Dokkum. In de app in de emulator (15:35): 15:38 bus 72 naar Sint-Annaparochie, 15:51 bus 97 naar Franeker, 15:52 bus 3 naar Camminghaburen, met perron en “Timetable”.</p>
+        </article>
+        <article class="glass test reveal">
+          <span class="lbl">Eerlijk over de test</span>
+          <div class="big">Wat we wel en niet zagen</div><div class="sub">Realtime vertraging van 2 minuten gezien in de live API-test</div>
+          <p>Op 1 januari 2027 (rond 15:09–16:09 Nederlandse tijd) stonden de ritten in Leeuwarden op dienstregeling en was de gemeten vertraging 0 minuten. In de latere live API-test om 15:46 gaf de halte Broeksterwâld, Haadwei wel echte vertraging: bus 55 naar Dokkum om 15:48 met 2 minuten vertraging. De app toont dat vertragingsveld; in de emulator zelf zagen we op dat moment alleen “Timetable” en “On time”.</p>
+          <p>De app is gebouwd en ondertekend. De reis- en vertrektest is gedaan met de echte API-client uit de app. De schermen zijn daarna in een Android 15-emulator (API 35) geopend en met de hand doorgelopen: home, zoeken, resultaten, reisdetail met tussenstops, live vertrekken, instellingen (Nederlands/Engels en animaties aan/uit), huidige locatie naar Amsterdam en de dekkingspagina. Een fysieke Android-telefoon hebben we niet gebruikt. De datum/tijd-kiezer en het weigeren van locatietoegang zijn niet in de emulator uitgeprobeerd.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="installeren">
+    <div class="wrap">
+      <div class="shead reveal"><span class="eyebrow">Installeren</span><h2>In drie stappen<br>op je telefoon.</h2></div>
+      <div class="steps">
+        <article class="glass step reveal"><b>1</b><h3>Download de APK</h3><p>Tik op de downloadknop. Je komt op een gratis downloadpagina (Gofile); tik daar op Download. De link opent SlimOV.apk. Gebruik je telefoon, dan kun je direct openen.</p></article>
+        <article class="glass step reveal"><b>2</b><h3>Sta installatie toe</h3><p>Android vraagt misschien om toestemming om apps uit deze bron te installeren. Zet dat aan en tik op Installeren.</p></article>
+        <article class="glass step reveal"><b>3</b><h3>Open SlimOV</h3><p>Geef optioneel locatietoegang voor “Huidige locatie”. Vul je vertrek en bestemming in en tik op “Plan je reis”.</p></article>
+      </div>
+      <div class="glass dlbox reveal">
+        <div><b>Klaar om te proberen?</b><span>SlimOV 1.0.0 · gratis · geen account · Nederlands &amp; English</span></div>
+        <a class="btn btn-p" href="https://gofile.io/d/7cxqSi5U" target="_blank" rel="noopener">↓ Download SlimOV.apk</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand">Slim<em>OV</em></div>
+        <p>Gratis en persoonlijk. Gebouwd voor Gerrit om vlot door heel Nederland te reizen. De broncode staat open onder de MIT-licentie, zodat ook de voorwaarden van Transitous kloppen.</p>
+        <p><b>In short (EN):</b> SlimOV is a free Android trip planner for the whole Netherlands. It plans train, bus, tram, metro and ferry journeys with live stop departures, step-by-step details, a dark warm glass UI and Dutch/English text. It uses the free Transitous API, needs no account or paid key, and includes no 9292 data, prices or tickets.</p>
+      </div>
+      <div><h4>App</h4>
+        <a href="https://gofile.io/d/7cxqSi5U" target="_blank" rel="noopener">Download APK (Gofile)</a>
+        <a href="https://github.com/gerritishembro/slimov">Broncode op GitHub</a>
+        <a href="https://gofile.io/d/LxWfP8KF" target="_blank" rel="noopener">Broncode als zip</a>
+        <a href="#getest">Testresultaten</a>
+      </div>
+      <div><h4>Data &amp; bronnen</h4>
+        <a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous-bronnen</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-auteursrecht</a>
+        <a href="https://www.transitous.org/api/" target="_blank" rel="noopener">Transitous API</a>
+        <a href="#dekking">Dekking en grenzen</a>
+      </div>
+    </div>
+    <div class="fbot"><span>SlimOV 1.0.0 · geen 9292-data · geen betaalde diensten</span><span>Reisdata: Transitous / open OV-data · Kaartdata: OpenStreetMap</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}});},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

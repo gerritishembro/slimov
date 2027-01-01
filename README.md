@@ -1,9 +1,9 @@
 # SlimOV
 
-Free personal Android trip planner for the whole Netherlands. Train, bus, tram, metro and ferry, with live stop departures and a step-by-step journey view. Dark warm canvas, Liquid Glass cards, one orange accent, animations that can be switched off in Settings. Dutch and English.
+Free personal Android trip planner for the whole Netherlands. Train, bus, tram, metro and ferry, with live stop departures and a step-by-step journey view. Dark warm canvas, flat cards, one orange accent, shared SlimThing palette, real motion that can be switched off in Settings. Dutch and English.
 
 - Landing page and APK download: https://gerritishembro.github.io/slimov/
-- Source: the source zip linked on the landing page (full Gradle project) and this repository (README, license, landing page)
+- Source: this repository and the source zip on the landing page
 - License: MIT
 
 ## How it works
@@ -13,9 +13,9 @@ Free personal Android trip planner for the whole Netherlands. Train, bus, tram, 
 - **Live departures**: Transitous `GET /api/v1/stoptimes` for the chosen stop, refreshed every 30 seconds. Shows planned and expected time, platform and delay when the operator supplies realtime data; otherwise "Timetable".
 - **Data source**: [Transitous](https://transitous.org/) is a free, open, community-run MOTIS planner that combines open GTFS/GTFS-Realtime feeds (NDOV/OV in Nederland and others) and OpenStreetMap. No 9292 data, no scraped APIs, no paid keys.
 - **OVapi**: checked but not used. Its free stop list was incomplete (no stop in Broeksterwâld) and Amsterdam Centraal returned no departures at test time. A small Cloudflare Worker proxy is included in `worker/` as an alternative, but the app does not need it.
-- **UI**: Kotlin, Jetpack Compose, single activity, manual back stack, custom Canvas transport icons, custom glass components and custom date/time pickers, bundled Manrope font (OFL). Settings store language and animations in SharedPreferences.
+- **UI**: Kotlin, Jetpack Compose, single activity, manual back stack, custom Canvas transport icons, flat card components (no gradients, borders, glows or shadows), custom date/time pickers, bundled Manrope font (OFL). Palette: canvas #15110F, surface #1D1612, surface high #2A201A, line #332A24, text #FFF5E9, soft #D8CABC, muted #A79787, orange #FF7B2E, on orange #1B120C, good #8FE2B5. Settings store language and animations in SharedPreferences.
 
-Transitous usage: light personal use, `User-Agent: SlimOV-Android/1.0 (personal, non-commercial; +https://gerritishembro.github.io/slimov/)`, no SLA. Do not use it commercially or heavily.
+Transitous usage: light personal use, `User-Agent: SlimOV-Android/1.0 (personal, non-commercial; +https://gerritishembro.github.io/slimov)`, no SLA. Do not use it commercially or heavily.
 
 ## What is covered
 
@@ -34,21 +34,22 @@ Transitous usage: light personal use, `User-Agent: SlimOV-Android/1.0 (personal,
 ## Tested
 
 - Live API tests in `app/src/test/java/nl/slimov/app/ApiClientLiveTest.kt` (5 tests, real network, 1 Jan 2027): Broeksterwâld search, Broeksterwâld → Leeuwarden (5 journeys), Broeksterwâld → Amsterdam (5 journeys, bus 55 → RE1 → IC8 → metro 52), live departures Leeuwarden Busstation, live departures Broeksterwâld Haadwei. The 15:46 run also showed real delay: 15:48 bus 55 to Dokkum, delay 2 minutes.
-- Signed release APK installed and run on an Android 15 (API 35) x86_64 emulator, with real network data:
-  - English home, search "Broeksterw", choice "Broeksterwâld, Haadwei" → search "Leeuwarden" → place.
-  - Results: 15:45–16:42 (bus 55 + 355), 16:09–16:53 (bus 55 + RE1, 1 transfer, 17 min walking), plus more.
-  - Detail: walk, bus 55 Qbuzz platform F, 3 intermediate stops expand, transfer 7 min, train RE1 Arriva platform 1 → platform 6b, "On time".
-  - Live departures Leeuwarden Busstation: 15:38 bus 72, 15:51 bus 97, etc. with platforms, "Timetable".
-  - Settings: Dutch/English switch and animations switch (state persisted; switch drawn orange on, cream off).
-  - "Huidige locatie" using emulator GPS, then current location → Amsterdam: 16:05–18:35, 1 transfer, IC8 + metro 52, walking 20 min.
-  - Coverage & sources screen in Dutch.
+- Signed release APK installed and run on an Android 15 (API 35) x86_64 emulator, with real network data (final flat UI):
+  - Home: only From, To, Now, Choose time, Plan journey, Live departures.
+  - Search "Broeksterw" → "Broeksterwâld, Haadwei", then "Leeuwarden" → "Leeuwarden".
+  - Results: 17:09–17:47 (38 min, on time, 1 transfer, walk 11 min, bus 55 + RE1) and more journeys.
+  - Detail: walk, bus 55 towards Quatrebras West platform F, 3 intermediate stops expand, transfer 7 min, train RE1 towards Leeuwarden platform 1.
+  - Live departures Leeuwarden: 17:16 IC8 Schiphol Airport platform 5 (on time), 17:18 RE1, 17:20 RS2, 17:23 RS3, 17:33 S60, 17:46 IC6, with timetable/realtime labels.
+  - Settings: language switch NL/EN works, animations switch present, coverage row opens coverage.
+  - Coverage screen: short bullet lists in Dutch.
 - Release APK verified with `apksigner` (v2 signature valid, signer `CN=SlimOV`); package `nl.slimov.app`, version 1.0.0, minSdk 26.
+- UI source checked: no gradients, borders, shadows or colours outside the palette in app UI code.
 
 ## Not tested / not seen
 
 - Not installed on a physical Android phone.
-- Real delay was seen in the live API test (2 minutes at Broeksterwâld) but not on screen in the emulator; the emulator live view showed "Timetable" and journey cards showed "On time".
-- Date/time picker and location permission denial were not exercised in the emulator (permission was granted at install; picker code compiles but no UI run).
+- 60fps was not measured on a real device; the emulator uses software rendering.
+- Date/time picker and location permission denial were not exercised in the emulator after the redesign.
 - No automated UI/instrumentation tests; no long soak/performance measurement.
 
 ## Build
